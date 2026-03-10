@@ -1,0 +1,19 @@
+{
+  "name": "lm-studio-agentic-browser",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @agentic/server\" \"npm run dev -w @agentic/web\"",
+    "build": "npm run build -w @agentic/server && npm run build -w @agentic/web",
+    "start": "concurrently \"npm run start -w @agentic/server\" \"npm run preview -w @agentic/web\"",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
